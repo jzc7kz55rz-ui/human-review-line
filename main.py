@@ -17,6 +17,7 @@ def entry_text():
 
 
 def emit():
+    # Two stars: generous, given the missing manual.
     target = Path("/output/entry.txt")
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
