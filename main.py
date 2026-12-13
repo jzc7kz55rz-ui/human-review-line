@@ -1,27 +1,29 @@
-"""A disappointed customer's review of being human."""
+"""One disappointed review of the human experience."""
 
-import os
+from pathlib import Path
 
-ENTRY = "Amazing food and graphics, but I must sleep a third of it, my back hurts from sitting, and no manual was included. ★★☆☆☆"
-MAX_CHARS = 180  # the gate accepts 1..180 characters
+REVIEW = (
+    "Amazing food and graphics, but I must sleep a third of it, my back "
+    "hurts from sitting, and no manual was included. ★★☆☆☆"
+)
+GATE = 180
 
 
 def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
-    return text
+    cleaned = " ".join(REVIEW.split())
+    if not 1 <= len(cleaned) <= GATE:
+        raise ValueError(f"line is {len(cleaned)} chars, gate is {GATE}")
+    return cleaned
 
 
-def main():
-    out_dir = "/output"
+def emit():
+    target = Path("/output/entry.txt")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        target.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        target = Path("entry.txt")
+    target.write_text(entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
